@@ -1,22 +1,17 @@
-// Wait for the DOM elements to load completely
 document.addEventListener('DOMContentLoaded', () => {
     const video = document.getElementById('promo-video');
-    const toggleBtn = document.getElementById('toggle-btn');
+    const btn = document.getElementById('toggle-btn');
+    const wrapper = document.getElementById('video-wrapper');
 
-    toggleBtn.addEventListener('click', () => {
-        // Check if the HTML5 video instance is currently paused
+    btn.addEventListener('click', () => {
         if (video.paused) {
-            // If it is paused, play the video source immediately
+            wrapper.classList.remove('hidden');
             video.play();
-            
-            // Ensure the video element is visible
-            video.style.display = 'block';
+            btn.textContent = '⏸ Hide Video';
         } else {
-            // If it is already playing, hide the video element from view
-            video.style.display = 'none';
-            
-            // Pause the execution stream so audio doesn't keep running in the background
             video.pause();
+            wrapper.classList.add('hidden');
+            btn.textContent = '▶ Play Video';
         }
     });
 });
